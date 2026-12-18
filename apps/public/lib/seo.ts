@@ -1,5 +1,48 @@
-import type { Metadata } from "next";
+import type { Metadata, MetadataRoute } from "next";
 import type { PublicArticle, PublicCitation, PublicMedia } from "./editorial";
+
+export const PUBLIC_LANDING_ROUTES = [
+  { path: "/history", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/business", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/psychology", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/society", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/about", priority: 0.3, changeFrequency: "monthly" },
+] as const;
+
+export function buildLandingMetadata(
+  title: string,
+  description: string,
+  pathname: string,
+  siteUrl: string,
+): Metadata {
+  const canonicalUrl = new URL(pathname, siteUrl);
+  return {
+    title,
+    description,
+    alternates: { canonical: pathname },
+    robots: { index: true, follow: true },
+    openGraph: {
+      type: "website",
+      siteName: "Subtext Media",
+      url: canonicalUrl,
+      title: `${title} — Subtext Media`,
+      description,
+    },
+    twitter: {
+      card: "summary",
+      title: `${title} — Subtext Media`,
+      description,
+    },
+  };
+}
+
+export function buildLandingSitemapEntries(siteUrl: string): MetadataRoute.Sitemap {
+  return PUBLIC_LANDING_ROUTES.map((route) => ({
+    url: new URL(route.path, siteUrl).toString(),
+    priority: route.priority,
+    changeFrequency: route.changeFrequency,
+  }));
+}
 
 export function buildArticleMetadata(
   article: PublicArticle,
