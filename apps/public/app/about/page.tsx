@@ -1,9 +1,13 @@
-import type { Metadata } from "next";
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Subtext Media is an independent publication for research-driven documentary storytelling.",
-};
+import { buildLandingMetadata } from "@/lib/seo";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://subtext.media";
+export const metadata = buildLandingMetadata(
+  "About",
+  "Subtext Media is an independent publication for research-driven documentary storytelling.",
+  "/about",
+  siteUrl,
+);
+
 export default function AboutPage() {
   return (
     <main id="main-content" className="about-page">
