@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { buildLandingMetadata } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "About",
   description:
