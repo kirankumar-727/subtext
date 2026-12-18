@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { buildLandingMetadata } from "@/lib/seo";
 import { PillarPage } from "@/components/pillar-page";
 
 export const dynamic = "force-dynamic";
